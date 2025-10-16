@@ -1,0 +1,105 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gray-50">
+  <!-- Navigation -->
+  <%- include('../partials/header') %>
+
+  <!-- Host Homes Section -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-extrabold text-center text-gray-800 mb-12">
+        🏠 Hi Host, Your Home List is Here
+      </h2>
+
+      <% if (registeredHomes && registeredHomes.length > 0) { %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <% registeredHomes.forEach(home => { %>
+            <div class="bg-white shadow-lg rounded-2xl overflow-hidden hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300">
+              
+              <!-- Home Image -->
+              <div class="relative">
+                <img src="<%= home.imageUrl %>" alt="<%= home.homeTitle %>" 
+                     class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300">
+                
+                <!-- Availability Badge -->
+                <span class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm px-3 py-1 text-sm font-semibold rounded-full 
+                  <%= home.available === 'available' ? 'text-green-700' : 'text-red-700' %>">
+                  <%= home.available === 'available' ? '✅ Available' : '❌ Booked' %>
+                </span>
+              </div>
+
+              <!-- Home Details -->
+              <div class="p-5">
+                <h3 class="text-2xl font-bold text-gray-800 mb-1"><%= home.homeTitle %></h3>
+                <p class="text-gray-500 text-sm mb-3 flex items-center gap-1">
+                  📍 <%= home.address %>
+                </p>
+
+                <!-- Price & Rating -->
+                <div class="flex items-center justify-between mb-3">
+                  <p class="text-lg font-semibold text-green-600">NPR <%= home.price %> / night</p>
+                  
+                  <!-- Rating -->
+                  <div class="flex items-center space-x-1">
+                    <% for (let i = 1; i <= 5; i++) { %>
+                      <% if (i <= home.rating) { %>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" 
+                             viewBox="0 0 24 24" class="w-5 h-5 text-yellow-400">
+                          <path d="M12 .587l3.668 7.431 8.2 1.179-5.934 5.784 
+                                   1.402 8.179L12 18.896l-7.336 3.864 
+                                   1.402-8.179L.132 9.197l8.2-1.179z"/>
+                        </svg>
+                      <% } else { %>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" 
+                             stroke="currentColor" stroke-width="1.5" 
+                             viewBox="0 0 24 24" class="w-5 h-5 text-gray-400">
+                          <path stroke-linecap="round" stroke-linejoin="round" 
+                                d="M12 2.5l2.9 5.88 6.47.94-4.68 4.56 
+                                   1.1 6.43L12 17.77l-5.79 3.04 
+                                   1.1-6.43-4.68-4.56 6.47-.94L12 2.5z"/>
+                        </svg>
+                      <% } %>
+                    <% } %>
+                  </div>
+                </div>
+
+                <!-- Host Action Buttons -->
+                <div class="flex justify-between items-center mt-5">
+                  
+                  <!-- Edit Button -->
+                  <a href="/host/edit-home/<%= home.homeId %>?editing=true" 
+                     class="bg-blue-200 text-sm font-semibold rounded-full px-3 py-1 hover:bg-blue-300 hover:border hover:border-blue-600 transition-all">
+                    Edit
+                  </a>
+
+                  <!-- Delete Button -->
+                  <form action="/host/delete-home/<%= home.homeId %>" method="POST" 
+                        onsubmit="return confirm('Are you sure you want to delete this home?')">
+                    <button type="submit" 
+                      class="bg-red-500 text-white text-sm font-semibold rounded-full px-3 py-1 hover:bg-red-400 hover:border hover:border-red-600 transition-all">
+                      Delete
+                    </button>
+                  </form>
+
+                  <!-- More Detail Button -->
+                  <a href="/host/homes/<%= home.homeId %>" 
+                     class="bg-sky-200 text-sm font-semibold rounded-full px-3 py-1 hover:bg-sky-300 hover:border hover:border-sky-500 transition-all">
+                    More Detail ->
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <div class="text-center py-10 text-gray-500 text-lg">
+          😔 No homes registered yet.
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

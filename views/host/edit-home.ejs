@@ -1,0 +1,133 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gray-100 font-sans">
+<%- include('../partials/header') %>
+  <main class="max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-lg mt-10 mb-10">
+
+    <% if (editing) { %>
+      <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">✏️ Edit Your Home</h1>
+    <% } else { %>
+      <h1 class="text-3xl font-bold text-center text-red-600 mb-6">🏠 Register Your Home on Airbnb</h1>
+    <% } %>
+
+    <!-- form -->
+
+<form action="<%= editing ? '/host/edit-home' : '/host/add-home' %>" method="post" class="space-y-4">
+    <% if (editing) { %>
+    <input type="hidden" name="homeId" value="<%= home.homeId %>">
+  <% } %>
+
+      <div>
+        <label for="ownerName" class="block font-medium text-gray-700">Owner Name:</label>
+        <input type="text" id="ownerName" name="ownerName" 
+          value="<%= editing ? home.ownerName : '' %>"
+          placeholder="Enter your full name" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="email" class="block font-medium text-gray-700">Email Address:</label>
+        <input type="email" id="email" name="email" 
+          value="<%= editing ? home.email : '' %>"
+          placeholder="Enter your email" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="phone" class="block font-medium text-gray-700">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" 
+          value="<%= editing ? home.phone : '' %>"
+          placeholder="Enter your phone number" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="homeTitle" class="block font-medium text-gray-700">Home Title:</label>
+        <input type="text" id="homeTitle" name="homeTitle" 
+          value="<%= editing ? home.homeTitle : '' %>"
+          placeholder="e.g. Cozy Family Apartment" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="address" class="block font-medium text-gray-700">Address:</label>
+        <textarea id="address" name="address" rows="3" placeholder="Enter full address" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"><%= editing ? home.address : '' %></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label for="price" class="block font-medium text-gray-700">Price per Night (NPR):</label>
+          <input type="number" id="price" name="price" min="500" 
+            value="<%= editing ? home.price : '' %>"
+            placeholder="e.g. 2500" required
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+        </div>
+
+        <div>
+          <label for="guests" class="block font-medium text-gray-700">Max Guests:</label>
+          <input type="number" id="guests" name="guests" min="1" 
+            value="<%= editing ? home.guests : '' %>"
+            placeholder="e.g. 4" required
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+        </div>
+
+        <div>
+          <label for="rooms" class="block font-medium text-gray-700">Number of Rooms:</label>
+          <input type="number" id="rooms" name="rooms" min="1" 
+            value="<%= editing ? home.rooms : '' %>"
+            placeholder="e.g. 2" required
+            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+        </div>
+      </div>
+
+      <div>
+        <label for="rating" class="block font-medium text-gray-700">Rating:</label>
+        <input type="text" id="rating" name="rating" 
+          value="<%= editing ? home.rating : '' %>"
+          placeholder="e.g. 4"
+          required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="description" class="block font-medium text-gray-700">Home Description:</label>
+        <textarea id="description" name="description" rows="5" placeholder="Write about your home..."
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"><%= editing ? home.description : '' %></textarea>
+      </div>
+
+      <div>
+        <label for="imageUrl" class="block font-medium text-gray-700">Image URL:</label>
+        <input type="text" id="imageUrl" name="imageUrl" 
+          value="<%= editing ? home.imageUrl : '' %>"
+          placeholder="e.g. https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+          required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+      </div>
+
+      <div>
+        <label for="available" class="block font-medium text-gray-700">Availability:</label>
+        <select id="available" name="available" required
+          class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+          <option value="">--Select--</option>
+          <option value="available" <%= editing && home.available === 'available' ? 'selected' : '' %>>Available</option>
+          <option value="booked" <%= editing && home.available === 'booked' ? 'selected' : '' %>>Currently Booked</option>
+        </select>
+      </div>
+
+      <div class="text-center">
+        <% if (editing) { %>
+          <input type="submit" value="Update Home"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-md cursor-pointer transition">
+        <% } else { %>
+          <input type="submit" value="Register Home"
+            class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg shadow-md cursor-pointer transition">
+        <% } %>
+      </div>
+
+    </form>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

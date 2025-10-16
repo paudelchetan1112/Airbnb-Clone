@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+</head>
+
+<body>
+<%- include('../partials/header') %>
+<div class="bg-gray-100 font-sans flex items-center justify-center min-h-screen"></
+  <!-- 404 Card/Dialog -->
+  <div class="bg-white shadow-xl rounded-xl p-8 max-w-md w-full text-center animate-fadeIn">
+
+    <!-- 404 Icon -->
+    <div class="flex justify-center mb-4">
+      <svg class="w-16 h-16 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"></path>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">No Booking is yet</h1>
+
+    <!-- Message -->
+    <p class="text-gray-700 mb-6">
+     if you Booking the Home, then shown in this page
+    </p>
+
+    <!-- Button -->
+    <a href="/" 
+       class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition">
+      Go Back to Home Page
+    </a>
+  </div>
+</div>
+
+  <!-- Tailwind Fade In Animation -->
+  <style>
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+  </style>
+<!-- Footers -->
+ <%- include('../partials/footer') %>
+</body>
+</html>

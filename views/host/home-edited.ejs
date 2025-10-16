@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <div class="bg-gray-100 font-sans flex items-center justify-center min-h-screen">
+
+  <!-- Dialog/Card -->
+  <div class="bg-white shadow-xl rounded-xl p-8 max-w-md w-full animate-fadeIn">
+    
+    <!-- Success Icon -->
+    <div class="flex justify-center mb-4">
+      <svg class="w-16 h-16 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+      </svg>
+    </div>
+    
+    <!-- Heading -->
+    <h2 class="text-2xl font-bold text-gray-900 text-center mb-2">Home Edited Successfully!</h2>
+    
+    <!-- Message -->
+    <p class="text-gray-700 text-center mb-6">
+      Your home has Edited to the listing. Now you can go back to the home page.
+    </p>
+    
+    <!-- Buttons -->
+    <div class="flex justify-center gap-4">
+      <a href="/host/homes" 
+         class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition">
+    Go to Host-Home
+      </a>
+      
+    </div>
+  </div>
+
+</div>
+  <!-- Optional: Tailwind Animation -->
+  <style>
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+  </style>
+<!-- Footers -->
+ <%- include('../partials/footer') %>
+
+</body>
+</html>
